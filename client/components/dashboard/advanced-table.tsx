@@ -1,0 +1,7 @@
+'use client';
+import { useMemo } from 'react';
+import { ColumnDef, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table';
+import type { DailyRecord } from '@/types/dashboard';
+export function AdvancedDataTable({ data }: { data: DailyRecord[] }) { const columns = useMemo<ColumnDef<DailyRecord>[]>(()=>[{accessorKey:'date',header:'Fecha'},{accessorKey:'segment',header:'Segmento'},{accessorKey:'country',header:'País'},{accessorKey:'channel',header:'Canal'},{accessorKey:'visitors',header:'Visitantes'},{accessorKey:'recurring',header:'Recurrentes'},{accessorKey:'revenue',header:'Revenue'},{accessorKey:'nps',header:'NPS'},{accessorKey:'occupancy',header:'Ocupación'},{accessorKey:'campaign',header:'Campaña'}],[]);
+const table = useReactTable({ data, columns, getCoreRowModel:getCoreRowModel(), getSortedRowModel:getSortedRowModel(), getPaginationRowModel:getPaginationRowModel() });
+return <div className='rounded-xl border border-slate-800 bg-slate-900 p-4 overflow-auto'><table className='min-w-full text-sm'><thead>{table.getHeaderGroups().map(hg=><tr key={hg.id}>{hg.headers.map(h=><th key={h.id} className='p-2 text-left'>{flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead><tbody>{table.getRowModel().rows.map(r=><tr key={r.id} className='border-t border-slate-800'>{r.getVisibleCells().map(c=><td key={c.id} className='p-2'>{flexRender(c.column.columnDef.cell,c.getContext())}</td>)}</tr>)}</tbody></table></div>; }

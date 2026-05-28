@@ -1,0 +1,2 @@
+import { TrendingUp } from 'lucide-react';
+export function KpiCard({ title, value, delta }: { title: string; value: string; delta: string }) {return <div className='rounded-xl border border-slate-800 bg-slate-900 p-4'><p className='text-xs text-slate-400'>{title}</p><p className='mt-2 text-2xl font-semibold text-champagne'>{value}</p><p className='mt-2 flex items-center gap-1 text-xs text-emerald-400'><TrendingUp size={14} />{delta}</p></div>;}
