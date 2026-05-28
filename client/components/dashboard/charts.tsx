@@ -1,0 +1,4 @@
+'use client';
+import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+export function VisitorTrendChart({ data }: { data: Array<{ date: string; visitors: number }> }) { return <div className='h-72 w-full'><ResponsiveContainer><LineChart data={data}><CartesianGrid strokeDasharray='3 3' stroke='#334155'/><XAxis dataKey='date' hide /><YAxis/><Tooltip/><Line dataKey='visitors' stroke='#C6A66A' strokeWidth={2}/></LineChart></ResponsiveContainer></div>; }
+export function ChannelPerformanceChart({ data }: { data: Array<{ channel: string; revenue: number }> }) { return <div className='h-72 w-full'><ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray='3 3' stroke='#334155'/><XAxis dataKey='channel'/><YAxis/><Tooltip/><Bar dataKey='revenue' fill='#1d4ed8'/></BarChart></ResponsiveContainer></div>; }
